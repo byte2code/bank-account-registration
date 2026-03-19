@@ -20,6 +20,14 @@ public class myUser implements User{
 	
 	private String name;
     private final List<Account> accountList;
+
+    public void init() {
+        System.out.println("User bean has been instantiated and I'm the init() method");
+    }
+
+    public void destroy() {
+        System.out.println("User bean has been closed and I'm the destroy() method");
+    }
     
     // Constructor to initialize the accountList
     public myUser() {

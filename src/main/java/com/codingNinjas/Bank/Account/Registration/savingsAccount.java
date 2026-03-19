@@ -16,6 +16,10 @@ public class savingsAccount implements Account{
 
 	private double amount;
 
+    public void init() {
+        System.out.println("Savings Account has been created I'm the init() method");
+    }
+
 
     @Override
     public String getAccountType() {

@@ -17,6 +17,10 @@ public class currentAccount implements Account{
 
 	private double amount;
 
+    public void init() {
+        System.out.println("Current Account has been created I'm the init() method");
+    }
+
 
     @Override
     public String getAccountType() {

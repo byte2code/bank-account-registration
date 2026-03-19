@@ -22,6 +22,8 @@ class AccountRegistrationWorkflowTest {
             String output = ConsoleTestSupport.captureOutput(workflow::run);
 
             assertTrue(output.contains("Welcome to Account Registration Application!"));
+            assertTrue(output.contains("Current Account has been created I'm the init() method"));
+            assertTrue(output.contains("Savings Account has been created I'm the init() method"));
             assertTrue(output.contains("Hi Bipin, here is the list of your accounts:"));
             assertTrue(output.contains("Current Account with opening balance: 5000.0"));
             assertTrue(output.contains("Savings Account with opening balance: 2000.0"));

@@ -2,6 +2,20 @@
 
 All notable changes to this project are documented in this file.
 
+## [v2.0.0] - 2026-03-19
+
+### Summary
+Second version of the Bank Account Registration project that keeps the account-registration workflow from `v1` and adds custom Spring lifecycle callbacks for the user and account beans.
+
+### Highlights
+- Added `init()` callbacks for `myUser`, `currentAccount`, and `savingsAccount`.
+- Added a `destroy()` callback for `myUser`.
+- Updated Spring XML to use `init-method` and `destroy-method` attributes.
+- Expanded tests and documentation to cover lifecycle behavior alongside the existing registration flow.
+
+### Notes
+This version focuses on Spring bean lifecycle management while preserving the user-facing account-registration behavior from `v1`.
+
 ## [v1.0.0] - 2026-03-19
 
 ### Summary
