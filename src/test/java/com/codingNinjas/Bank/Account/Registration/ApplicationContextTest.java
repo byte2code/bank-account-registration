@@ -4,14 +4,17 @@ import static org.junit.jupiter.api.Assertions.assertNotNull;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import org.junit.jupiter.api.Test;
-import org.springframework.context.annotation.AnnotationConfigApplicationContext;
+import org.springframework.boot.WebApplicationType;
+import org.springframework.boot.builder.SpringApplicationBuilder;
+import org.springframework.context.ConfigurableApplicationContext;
 
 class ApplicationContextTest {
 
     @Test
     void loadsPrototypeAccountBeansAndUserBean() {
-        try (AnnotationConfigApplicationContext context =
-                     new AnnotationConfigApplicationContext("com.codingNinjas.Bank.Account.Registration")) {
+        try (ConfigurableApplicationContext context = new SpringApplicationBuilder(BankAccountRegistrationApplication.class)
+                .web(WebApplicationType.NONE)
+                .run()) {
             User user = context.getBean("user", User.class);
             Account firstSavings = context.getBean("savingsAccount", Account.class);
             Account secondSavings = context.getBean("savingsAccount", Account.class);
@@ -26,8 +29,9 @@ class ApplicationContextTest {
     @Test
     void printsLifecycleMessagesWhenBeansAreCreatedAndDestroyed() {
         String output = ConsoleTestSupport.captureOutput(() -> {
-            try (AnnotationConfigApplicationContext context =
-                         new AnnotationConfigApplicationContext("com.codingNinjas.Bank.Account.Registration")) {
+            try (ConfigurableApplicationContext context = new SpringApplicationBuilder(BankAccountRegistrationApplication.class)
+                    .web(WebApplicationType.NONE)
+                    .run()) {
                 context.getBean("currentAccount", Account.class);
                 context.getBean("savingsAccount", Account.class);
             }

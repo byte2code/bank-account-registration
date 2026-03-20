@@ -2,6 +2,20 @@
 
 All notable changes to this project are documented in this file.
 
+## [v4.0.0] - 2026-03-20
+
+### Summary
+Fourth version of the Bank Account Registration project that upgrades the application from plain annotation-based Spring configuration to Spring Boot startup.
+
+### Highlights
+- Replaced manual annotation-context creation with Spring Boot application startup.
+- Kept the application in non-web mode so the console workflow remains unchanged.
+- Updated tests to create the application context through Spring Boot as well.
+- Refreshed the documentation to describe the Boot-based startup flow.
+
+### Notes
+This version preserves the registration behavior from `v3` while changing how the application is bootstrapped.
+
 ## [v3.0.0] - 2026-03-20
 
 ### Summary

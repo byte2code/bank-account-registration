@@ -7,14 +7,17 @@ import java.nio.charset.StandardCharsets;
 import java.util.Scanner;
 
 import org.junit.jupiter.api.Test;
-import org.springframework.context.annotation.AnnotationConfigApplicationContext;
+import org.springframework.boot.WebApplicationType;
+import org.springframework.boot.builder.SpringApplicationBuilder;
+import org.springframework.context.ConfigurableApplicationContext;
 
 class AccountRegistrationWorkflowTest {
 
     @Test
     void registersCurrentAndSavingsAccounts() {
-        try (AnnotationConfigApplicationContext context =
-                     new AnnotationConfigApplicationContext("com.codingNinjas.Bank.Account.Registration")) {
+        try (ConfigurableApplicationContext context = new SpringApplicationBuilder(BankAccountRegistrationApplication.class)
+                .web(WebApplicationType.NONE)
+                .run()) {
             AccountRegistrationWorkflow workflow = new AccountRegistrationWorkflow(
                     context,
                     scannerFor("Bipin", "1", "1", "5000", "1", "1", "2", "2000", "2")
@@ -33,8 +36,9 @@ class AccountRegistrationWorkflowTest {
 
     @Test
     void retriesInvalidBalanceBeforeAddingAccount() {
-        try (AnnotationConfigApplicationContext context =
-                     new AnnotationConfigApplicationContext("com.codingNinjas.Bank.Account.Registration")) {
+        try (ConfigurableApplicationContext context = new SpringApplicationBuilder(BankAccountRegistrationApplication.class)
+                .web(WebApplicationType.NONE)
+                .run()) {
             AccountRegistrationWorkflow workflow = new AccountRegistrationWorkflow(
                     context,
                     scannerFor("Anaya", "1", "2", "-10", "1500", "2")
@@ -49,8 +53,9 @@ class AccountRegistrationWorkflowTest {
 
     @Test
     void retriesBlankNameBeforeContinuing() {
-        try (AnnotationConfigApplicationContext context =
-                     new AnnotationConfigApplicationContext("com.codingNinjas.Bank.Account.Registration")) {
+        try (ConfigurableApplicationContext context = new SpringApplicationBuilder(BankAccountRegistrationApplication.class)
+                .web(WebApplicationType.NONE)
+                .run()) {
             AccountRegistrationWorkflow workflow = new AccountRegistrationWorkflow(
                     context,
                     scannerFor("", "Bipin", "2")
