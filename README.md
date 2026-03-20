@@ -1,17 +1,17 @@
 # Bank Account Registration
 
-Bank Account Registration is a Java 17 console application that uses Spring XML bean configuration to let a user register savings and current bank accounts. In `v2`, the project keeps the registration flow from `v1` and adds Spring bean lifecycle callbacks for the user and account beans.
+Bank Account Registration is a Java 17 console application that lets a user register savings and current bank accounts. In `v3`, the project migrates from Spring XML bean wiring to annotation-based component scanning while keeping the lifecycle callbacks introduced in `v2`.
 
 ## GitHub Metadata
 
-- Suggested repository description: `Java 17 Spring console app for registering savings and current bank accounts with Spring XML lifecycle hooks and dependency injection.`
+- Suggested repository description: `Java 17 Spring console app for registering savings and current bank accounts with Spring annotation-based wiring and lifecycle hooks.`
 - Suggested topics: `java`, `java-17`, `spring-framework`, `spring`, `maven`, `xml-configuration`, `dependency-injection`, `junit5`, `oop`, `console-application`, `banking-system`, `learning-project`, `portfolio-project`
 
 ## Tech Stack
 
 - Java 17
 - Maven
-- Spring Framework XML configuration
+- Spring Framework component scanning
 - JUnit 5
 
 ## Project Overview
@@ -21,12 +21,12 @@ The application models a simple bank-account registration flow:
 - `currentAccount` and `savingsAccount` implement the `Account` interface.
 - `myUser` implements the `User` interface and stores the created accounts.
 - `AccountRegistrationWorkflow` manages console interaction and validation.
-- `ApplicationContext.xml` wires the user bean and prototype account beans, including lifecycle callbacks in `v2`.
+- The application now uses Spring component scanning to discover the user bean and prototype account beans.
 
 ## Current Flow
 
 1. The application starts in `BankAccountRegistrationApplication`.
-2. Spring loads `ApplicationContext.xml`.
+2. Spring scans the `com.codingNinjas.Bank.Account.Registration` package for annotated beans.
 3. The user enters their name.
 4. The user chooses whether to add an account.
 5. If yes, the user selects current or savings and provides an opening balance.
@@ -39,7 +39,7 @@ The application models a simple bank-account registration flow:
 
 ```mermaid
 flowchart TD
-    A["Start: BankAccountRegistrationApplication.main()"] --> B["Load Spring XML context<br/>ApplicationContext.xml"]
+    A["Start: BankAccountRegistrationApplication.main()"] --> B["Create annotation-based Spring context<br/>package scan"]
     B --> C["Run user bean init method"]
     C --> D["Prompt for user name"]
     D --> E["Show add-account menu"]
@@ -95,8 +95,8 @@ User bean has been closed and I'm the destroy() method
 This repository is intended as a learning and portfolio project that shows:
 
 - interface-based design
-- Spring XML bean wiring
+- Spring annotation-based bean wiring
 - prototype bean usage
 - console workflow handling
 - automated tests for wiring and account registration flow
-- bean lifecycle callbacks with Spring `init-method` and `destroy-method`
+- bean lifecycle callbacks with `@PostConstruct` and `@PreDestroy`

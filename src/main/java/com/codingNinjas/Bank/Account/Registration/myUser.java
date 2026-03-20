@@ -1,7 +1,11 @@
 package com.codingNinjas.Bank.Account.Registration;
 
+import jakarta.annotation.PostConstruct;
+import jakarta.annotation.PreDestroy;
 import java.util.ArrayList;
 import java.util.List;
+import org.springframework.context.annotation.Scope;
+import org.springframework.stereotype.Component;
 
 /**
   This class is an implementation of a User Interface based on the selection 
@@ -16,15 +20,19 @@ import java.util.List;
 
 **/
 
+@Component("user")
+@Scope("singleton")
 public class myUser implements User{
 	
 	private String name;
     private final List<Account> accountList;
 
+    @PostConstruct
     public void init() {
         System.out.println("User bean has been instantiated and I'm the init() method");
     }
 
+    @PreDestroy
     public void destroy() {
         System.out.println("User bean has been closed and I'm the destroy() method");
     }

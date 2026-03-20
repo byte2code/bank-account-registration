@@ -2,6 +2,20 @@
 
 All notable changes to this project are documented in this file.
 
+## [v3.0.0] - 2026-03-20
+
+### Summary
+Third version of the Bank Account Registration project that migrates the app from XML bean wiring to annotation-based configuration.
+
+### Highlights
+- Replaced XML bean loading with package-based component scanning.
+- Annotated the user and account classes as Spring components with the appropriate scopes.
+- Preserved lifecycle behavior using `@PostConstruct` and `@PreDestroy`.
+- Updated tests and documentation to reflect the annotation-based setup.
+
+### Notes
+This version keeps the same console registration flow while modernizing the Spring configuration style.
+
 ## [v2.0.0] - 2026-03-19
 
 ### Summary

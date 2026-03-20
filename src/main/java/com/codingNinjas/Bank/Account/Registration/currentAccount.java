@@ -1,5 +1,9 @@
 package com.codingNinjas.Bank.Account.Registration;
 
+import jakarta.annotation.PostConstruct;
+import org.springframework.context.annotation.Scope;
+import org.springframework.stereotype.Component;
+
 /**
 
   This class is an implementation of a "Account" Interface based on the selection 
@@ -13,10 +17,13 @@ package com.codingNinjas.Bank.Account.Registration;
 
 **/
 
+@Component("currentAccount")
+@Scope("prototype")
 public class currentAccount implements Account{
 
 	private double amount;
 
+    @PostConstruct
     public void init() {
         System.out.println("Current Account has been created I'm the init() method");
     }
